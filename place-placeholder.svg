@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Заглушка изображения">
+  <rect width="600" height="400" fill="#eef1f3"/>
+  <rect x="230" y="140" width="140" height="120" rx="10" fill="#d3dade"/>
+  <circle cx="268" cy="176" r="14" fill="#f6f8f9"/>
+  <path d="M240 250l40-40 34 34 22-20 30 26z" fill="#b9c3c9"/>
+</svg>

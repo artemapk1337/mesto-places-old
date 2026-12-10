@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Парк у стадиона">
+  <rect width="600" height="400" fill="#dff0e2"/>
+  <rect y="300" width="600" height="100" fill="#b7d9bd"/>
+  <path d="M0 300h600" stroke="#a3c9ab" stroke-width="4"/>
+  <g fill="#6da377">
+    <circle cx="110" cy="250" r="46"/>
+    <circle cx="190" cy="266" r="34"/>
+    <circle cx="470" cy="246" r="50"/>
+    <circle cx="540" cy="268" r="30"/>
+  </g>
+  <g stroke="#6b4b2e" stroke-width="8">
+    <path d="M110 300v-46"/>
+    <path d="M470 300v-50"/>
+  </g>
+  <path d="M250 320h110l-14 46h-82z" fill="#e0c48f"/>
+  <rect x="262" y="300" width="86" height="20" fill="#c7a86f"/>
+  <path d="M255 300l30-26 30 26" fill="none" stroke="#c7a86f" stroke-width="8"/>
+  <g fill="#fff" opacity=".8">
+    <circle cx="300" cy="90" r="26"/>
+    <circle cx="350" cy="76" r="18"/>
+    <circle cx="252" cy="76" r="18"/>
+  </g>
+</svg>

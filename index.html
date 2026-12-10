@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mesto — коллекция мест рядом с домом. Добавляйте карточки, ставьте лайки и сохраняйте подборку в браузере.">
+  <meta name="theme-color" content="#101418">
+  <title>Mesto — места рядом</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#cards">К местам</a>
+
+  <header class="header">
+    <div class="shell header__inner">
+      <a class="logo" href="#top" aria-label="Mesto — на главную">
+        <span class="logo__mark" aria-hidden="true">M</span>
+        <span class="logo__text">mesto</span>
+      </a>
+
+      <label class="search">
+        <span class="search__icon" aria-hidden="true">⌕</span>
+        <span class="visually-hidden">Поиск по местам</span>
+        <input class="search__input" id="search" type="search" placeholder="Найти место" autocomplete="off">
+      </label>
+
+      <a class="header__link" href="#about">О проекте</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="profile shell" aria-labelledby="profile-name">
+      <div class="profile__avatar-wrap">
+        <img class="profile__avatar" id="profile-avatar" src="avatar.svg" alt="Аватар пользователя" width="132" height="132">
+        <span class="profile__status" aria-hidden="true"></span>
+      </div>
+      <div class="profile__info">
+        <h1 class="profile__name" id="profile-name">Елизавета</h1>
+        <p class="profile__about" id="profile-about">Учусь вёрстке и собираю места рядом с домом</p>
+        <div class="profile__actions">
+          <button class="button button--ghost" type="button" id="edit-profile">Редактировать профиль</button>
+          <button class="button button--solid" type="button" id="add-card">Добавить место</button>
+        </div>
+      </div>
+      <dl class="profile__stats">
+        <div>
+          <dt>мест</dt>
+          <dd id="places-count">3</dd>
+        </div>
+        <div>
+          <dt>лайков</dt>
+          <dd id="likes-count">1</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="cards shell" id="cards" aria-labelledby="cards-title">
+      <div class="cards__head">
+        <h2 class="cards__title" id="cards-title">Мои места</h2>
+        <p class="cards__hint">Нажмите на фото, чтобы открыть его целиком</p>
+      </div>
+
+      <ul class="card-grid" id="cards-grid"></ul>
+
+      <div class="empty" id="cards-empty" hidden>
+        <span class="empty__icon" aria-hidden="true">◎</span>
+        <p>Пока нет мест. Добавьте первое — набережную, парк или любимую кофейню.</p>
+      </div>
+    </section>
+
+    <section class="about shell" id="about" aria-labelledby="about-title">
+      <div class="about__grid">
+        <div>
+          <p class="kicker">о проекте</p>
+          <h2 class="about__title" id="about-title">Места, которые<br>хочется запомнить</h2>
+        </div>
+        <div class="about__text">
+          <p>
+            Mesto — учебный проект о карточках мест. Данные хранятся только в
+            вашем браузере: никто, кроме вас, их не увидит.
+          </p>
+          <p>
+            Добавляйте название и ссылку на изображение — карточка появится в
+            сетке. Лайк и удаление работают без перезагрузки.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer__inner">
+      <p>© 2026 Mesto</p>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <!-- Шаблон карточки -->
+  <template id="card-template">
+    <li class="card">
+      <div class="card__media">
+        <img class="card__image" src="place-placeholder.svg" alt="" loading="lazy">
+        <button class="card__remove" type="button" aria-label="Удалить место">×</button>
+        <button class="card__like" type="button" aria-pressed="false" aria-label="Поставить отметку «нравится»">
+          <span class="card__heart" aria-hidden="true">♥</span>
+        </button>
+      </div>
+      <div class="card__body">
+        <h3 class="card__title"></h3>
+        <p class="card__meta">место рядом</p>
+      </div>
+    </li>
+  </template>
+
+  <!-- Профиль -->
+  <dialog class="dialog" id="profile-dialog" aria-labelledby="profile-dialog-title">
+    <form class="form" id="profile-form" novalidate>
+      <div class="form__head">
+        <h2 class="form__title" id="profile-dialog-title">Редактировать профиль</h2>
+        <button class="form__close" type="button" data-close aria-label="Закрыть">×</button>
+      </div>
+
+      <label class="form__field">
+        <span class="form__label">Имя</span>
+        <input class="form__input" id="name-input" name="name" type="text" maxlength="40" required>
+        <span class="form__error" id="name-error" role="alert"></span>
+      </label>
+
+      <label class="form__field">
+        <span class="form__label">О себе</span>
+        <textarea class="form__input form__input--area" id="about-input" name="about" rows="3" maxlength="160" required></textarea>
+        <span class="form__error" id="about-error" role="alert"></span>
+      </label>
+
+      <div class="form__actions">
+        <button class="button button--ghost" type="button" data-close>Отмена</button>
+        <button class="button button--solid" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Новое место -->
+  <dialog class="dialog" id="card-dialog" aria-labelledby="card-dialog-title">
+    <form class="form" id="card-form" novalidate>
+      <div class="form__head">
+        <h2 class="form__title" id="card-dialog-title">Новое место</h2>
+        <button class="form__close" type="button" data-close aria-label="Закрыть">×</button>
+      </div>
+
+      <label class="form__field">
+        <span class="form__label">Название</span>
+        <input class="form__input" id="place-input" name="place" type="text" maxlength="60" required>
+        <span class="form__error" id="place-error" role="alert"></span>
+      </label>
+
+      <label class="form__field">
+        <span class="form__label">Ссылка на изображение</span>
+        <input class="form__input" id="link-input" name="link" type="url" placeholder="https://..." required>
+        <span class="form__hint">Можно вставить ссылку или выбрать готовый вид ниже.</span>
+        <span class="form__error" id="link-error" role="alert"></span>
+      </label>
+
+      <div class="presets" role="group" aria-label="Готовые изображения">
+        <button class="preset" type="button" data-src="place-pond.svg">Пруд</button>
+        <button class="preset" type="button" data-src="place-house.svg">Дом</button>
+        <button class="preset" type="button" data-src="place-park.svg">Парк</button>
+        <button class="preset" type="button" data-src="place-placeholder.svg">Заглушка</button>
+      </div>
+
+      <div class="form__actions">
+        <button class="button button--ghost" type="button" data-close>Отмена</button>
+        <button class="button button--solid" type="submit">Добавить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Просмотр фото -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <button class="lightbox__close" type="button" id="lightbox-close" aria-label="Закрыть просмотр">×</button>
+    <img class="lightbox__image" id="lightbox-image" src="place-placeholder.svg" alt="">
+    <p class="lightbox__caption" id="lightbox-caption"></p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

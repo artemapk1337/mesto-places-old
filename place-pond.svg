@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Набережная городского пруда">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe0f4"/>
+      <stop offset="1" stop-color="#eaf5fb"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8cc0dd"/>
+      <stop offset="1" stop-color="#5d94b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sky)"/>
+  <circle cx="470" cy="80" r="42" fill="#fff4c9"/>
+  <rect y="250" width="600" height="150" fill="url(#water)"/>
+  <path d="M0 250h600" stroke="#cfe6f2" stroke-width="4"/>
+  <rect x="40" y="176" width="90" height="74" fill="#c9d7e2"/>
+  <rect x="150" y="150" width="70" height="100" fill="#b6c8d6"/>
+  <rect x="520" y="190" width="60" height="60" fill="#c9d7e2"/>
+  <rect x="60" y="196" width="14" height="16" fill="#fdf6ef"/>
+  <rect x="90" y="196" width="14" height="16" fill="#fdf6ef"/>
+  <rect x="168" y="172" width="14" height="16" fill="#fdf6ef"/>
+  <path d="M240 250l40-34 40 34z" fill="#7fa88c"/>
+  <path d="M280 250v-30" stroke="#5f7b52" stroke-width="5"/>
+  <g stroke="#dcecf6" stroke-width="3">
+    <path d="M60 300h120"/>
+    <path d="M320 330h180"/>
+    <path d="M180 360h140"/>
+  </g>
+</svg>

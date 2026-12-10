@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Дом купца Севастьянова">
+  <rect width="600" height="400" fill="#e9f0f6"/>
+  <rect y="320" width="600" height="80" fill="#cdd8e2"/>
+  <rect x="180" y="120" width="240" height="200" fill="#9fb6c9"/>
+  <rect x="210" y="150" width="50" height="60" fill="#fdf6ef"/>
+  <rect x="275" y="150" width="50" height="60" fill="#fdf6ef"/>
+  <rect x="340" y="150" width="50" height="60" fill="#fdf6ef"/>
+  <rect x="210" y="240" width="50" height="60" fill="#fdf6ef"/>
+  <rect x="275" y="240" width="50" height="60" fill="#fdf6ef"/>
+  <rect x="340" y="240" width="50" height="60" fill="#fdf6ef"/>
+  <path d="M165 120l135-70 135 70z" fill="#7b6f66"/>
+  <rect x="292" y="60" width="16" height="46" fill="#7b6f66"/>
+  <circle cx="300" cy="54" r="10" fill="#b9a89a"/>
+  <rect x="150" y="320" width="300" height="12" fill="#8d9fae"/>
+</svg>
