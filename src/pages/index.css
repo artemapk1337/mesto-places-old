@@ -1,1 +1,10 @@
-/* placeholder: will be replaced by upload */
+@import "../vendor/normalize.css";
+@import "../vendor/fonts.css";
+@import "../blocks/page/page.css";
+@import "../blocks/content/content.css";
+@import "../blocks/header/header.css";
+@import "../blocks/profile/profile.css";
+@import "../blocks/places/places.css";
+@import "../blocks/card/card.css";
+@import "../blocks/footer/footer.css";
+@import "../blocks/popup/popup.css";
